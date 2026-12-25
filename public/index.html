@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ShadowDesk</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <b>ShadowDesk</b><small>LOCAL WORKSPACE &nbsp; / &nbsp; SHADOWDESK</small>
+    </header>
+    <h1>System pulse</h1>
+    <p>Live CPU, memory and network activity from this machine.</p>
+    <output id="status" role="alert"></output>
+    <div class="row">
+      <small id="stamp">Connecting…</small
+      ><button id="pause">Pause updates</button>
+    </div>
+    <div class="grid" id="cards"></div>
+    <article>
+      <div class="row">
+        <h2>Processor history</h2>
+        <small>0–100% · last 60 samples</small>
+      </div>
+      <canvas
+        width="960"
+        height="170"
+        id="graph"
+        aria-label="CPU usage history"
+      ></canvas>
+    </article>
+    <section>
+      <div class="row">
+        <h2>Top memory consumers</h2>
+        <small>Resident memory · MiB</small>
+      </div>
+      <label
+        >Filter by process<input
+          id="filter"
+          type="search"
+          placeholder="Process name"
+      /></label>
+      <div id="rows">Waiting for data…</div>
+    </section>
+  </main>
+  <script src="app.js" defer></script>
+</html>
