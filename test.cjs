@@ -81,6 +81,10 @@ const { spawn } = require("node:child_process");
       draw();
       document.querySelector("#stamp").textContent = "SAMPLE DATA / PAUSED";
     });
+    await fill("threshold", "100");
+    await see("0 of 60 samples at or above 100%");
+    await fill("threshold", "55");
+    await see("samples at or above 55%");
     await p.screenshot({ path: "preview.png", fullPage: true });
     await p.setViewportSize({ width: 390, height: 844 });
     assert(
@@ -104,4 +108,3 @@ const { spawn } = require("node:child_process");
   console.error(e);
   process.exitCode = 1;
 });
-

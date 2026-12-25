@@ -22,7 +22,15 @@
         <h2>Processor history</h2>
         <small>0–100% · last 60 samples</small>
       </div>
-      <canvas
+      <label
+        >CPU warning level (%)<input
+          id="threshold"
+          type="range"
+          min="1"
+          max="100"
+          value="85" /></label
+      ><small id="warnings"></small
+      ><canvas
         width="960"
         height="170"
         id="graph"

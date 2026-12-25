@@ -59,14 +59,23 @@ function renderRows() {
   if (!$("rows").childElementCount)
     $("rows").textContent = "No matching processes.";
 }
+$("threshold").oninput = draw;
 function draw() {
+  const threshold = Number($("threshold").value);
+  $("warnings").textContent =
+    historyValues.filter((v) => v >= threshold).length +
+    " of " +
+    historyValues.length +
+    " samples at or above " +
+    threshold +
+    "%";
   const ctx = $("graph").getContext("2d");
   ctx.clearRect(0, 0, 960, 170);
   ctx.fillStyle = "#25424e";
   for (let i = 0; i <= 4; i++) ctx.fillRect(0, 5 + i * 40, 960, 1);
   historyValues.forEach((v, i) => {
     const height = Math.max(2, 1.6 * v);
-    ctx.fillStyle = v >= 85 ? "#ffae6b" : "#49eac6";
+    ctx.fillStyle = v >= threshold ? "#ffae6b" : "#49eac6";
     ctx.fillRect(
       (60 - historyValues.length + i) * 16,
       165 - height,

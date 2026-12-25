@@ -9,7 +9,7 @@
 
 ## One-minute pitch
 
-I built ShadowDesk to help users live CPU, memory and network activity from this machine. psutil reads Windows metrics. Python Flask exposes a read-only endpoint. JavaScript Canvas draws the CPU chart. app.py samples network counters around a CPU measurement. public/app.js waits for each response before scheduling another poll, updates cards and filters the process list locally. Network counters are cumulative. Divide the difference by elapsed monotonic seconds and 1024 to compute KiB/s. For a quick demo, here is what I would do. Watch the CPU chart grow, pause updates, filter the top processes and resume. I used browser automation to check the main workflow and a narrow screen. Short samples can miss bursts. Process names are sensitive. Any local client with access to the endpoint can read them. I would add configurable alert thresholds and longer sampling windows.
+I built ShadowDesk to help users live CPU, memory and network activity from this machine. psutil reads Windows metrics. Python Flask exposes a read-only endpoint. JavaScript Canvas draws the CPU chart. app.py samples network counters around a CPU measurement. public/app.js waits for each response before scheduling another poll, updates cards and filters the process list locally. Network counters are cumulative. Divide the difference by elapsed monotonic seconds and 1024 to compute KiB/s. For a quick demo, here is what I would do. Watch the CPU chart grow, pause updates, filter the top processes and resume. I used browser automation to check the main workflow and a narrow screen. Short samples can miss bursts. Process names are sensitive. Any local client with access to the endpoint can read them. I would support longer sampling windows.
 
 ## Interview practice
 
@@ -75,4 +75,9 @@ Short samples can miss bursts. Process names are sensitive. Any local client wit
 
 ### 16. What would you build next?
 
-I would add configurable alert thresholds and longer sampling windows.
+I would support longer sampling windows.
+
+
+## Release walkthrough
+
+Adjust the CPU warning threshold while monitoring or paused. The page recolors the last 60 samples and counts samples at or above the threshold. The threshold is local to this tab.

@@ -2,6 +2,10 @@
 
 Live CPU, memory and network activity from this machine.
 
+## Try this feature
+
+Adjust the CPU warning threshold while monitoring or paused. The page recolors the last 60 samples and counts samples at or above the threshold. The threshold is local to this tab.
+
 ## Quick demonstration
 
 Watch the CPU chart grow, pause updates, filter the top processes and resume.
@@ -54,6 +58,6 @@ node test.cjs
 
 ## Limitations and next steps
 
-Short samples can miss bursts. Process names are sensitive. Any local client with access to the endpoint can read them. I would add configurable alert thresholds and longer sampling windows.
+Short samples can miss bursts. Process names are sensitive. Any local client with access to the endpoint can read them. I would support longer sampling windows.
 
-Recommended license is MIT. Review before adding a license. See [interview guide](INTERVIEW.md).
+See [interview guide](INTERVIEW.md).
